@@ -89,6 +89,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperl
 .nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .nav button,.ghost{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:36px}
 .nav button:hover,.ghost:hover{border-color:var(--navy-mid);background:var(--accent-bg);color:var(--accent-ink)}
+.day-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.day-tools button{font:inherit;font-size:13.5px;background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 13px;cursor:pointer;min-height:34px}
+.day-tools button:hover{border-color:var(--navy-mid);background:var(--accent-bg);color:var(--accent-ink)}
 .date{font-size:28px;font-weight:700;line-height:1.15;margin:8px 0 2px;color:var(--ink)}
 .dtitle{font-size:19px;margin:0 0 4px;font-weight:700}
 .flag{display:inline-block;font-size:13px;font-weight:700;color:var(--accent-ink);background:var(--accent);border-radius:6px;padding:2px 9px;margin-bottom:6px}
@@ -105,7 +108,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperl
 .blk.on .box{background:var(--accent);border-color:var(--accent)}
 .blk.on .box svg{opacity:1;stroke:var(--accent-ink)}
 .blk.on .t{text-decoration:line-through;text-decoration-thickness:2px;color:var(--soft)}
-.blk:focus-visible,.mini:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.blk:focus-visible,.mini:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .restmsg{font-size:19px;margin:18px 0 4px}
 h2{font-size:15px;color:var(--soft);text-transform:uppercase;letter-spacing:.05em;margin:34px 0 10px}
 details.wk{border-top:1px solid var(--line)}
@@ -127,7 +130,7 @@ details.wk summary .c{font-weight:700;color:var(--soft);font-size:14px;white-spa
 .mini.on span{text-decoration:line-through;color:var(--soft)}
 .mini b{color:var(--ink);font-weight:700;min-width:22px}
 .go{font:inherit;font-size:13px;color:var(--soft);background:none;border:none;padding:0;cursor:pointer;text-decoration:underline;margin-top:4px}
-.chip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--navy);color:var(--accent);border:1px solid var(--accent);font-size:14px;font-weight:700;padding:8px 16px;border-radius:999px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap;z-index:20}
+.chip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--navy);color:var(--accent);border:1px solid var(--accent);font-size:14px;font-weight:700;padding:8px 16px;border-radius:999px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap;z-index:50}
 .chip.show{opacity:1}
 .cal{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
 .calhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
@@ -157,6 +160,22 @@ details.wk summary .c{font-weight:700;color:var(--soft);font-size:14px;white-spa
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line)}
 .backup{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+
+/* Modales de edición e intercambio */
+.modal-bg{position:fixed;inset:0;background:rgba(8,18,33,.65);display:none;align-items:center;justify-content:center;padding:16px;z-index:40}
+.modal-bg.open{display:flex}
+.modal{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;padding:20px;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.modal h3{margin:0 0 14px;font-size:19px;color:var(--ink)}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13.5px;font-weight:700;color:var(--soft);margin-bottom:4px}
+.field input[type="text"],.field select,.field textarea{width:100%;font:inherit;font-size:15px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.field textarea{min-height:64px;resize:vertical}
+.chk-row{display:flex;align-items:center;gap:8px;font-size:15px;margin:10px 0;cursor:pointer}
+.chk-row input{width:18px;height:18px;accent-color:var(--navy-mid)}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn-primary{font:inherit;font-size:14.5px;font-weight:700;background:var(--accent);color:var(--accent-ink);border:none;border-radius:999px;padding:8px 18px;cursor:pointer;min-height:38px}
+.btn-primary:hover{filter:brightness(.95)}
+
 @media (max-width:480px){.wrap{padding:14px 12px 96px}.date{font-size:24px}.blk{grid-template-columns:52px 1fr;padding:12px}.day{grid-template-columns:64px 1fr}.cal{padding:12px}.grid{gap:3px}.cell{min-height:52px;padding:4px}.cell .ct{display:none}.cell .n{font-size:13px}.cell .pips i{width:6px;height:6px;border-width:1px}.cell.flag::after{top:5px;right:5px;width:7px;height:7px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -187,18 +206,71 @@ details.wk summary .c{font-weight:700;color:var(--soft);font-size:14px;white-spa
   <div id="weeks"></div>
 
   <div class="backup">
-    <button type="button" class="ghost" id="expBtn">⬇ Exportar avance (JSON)</button>
-    <button type="button" class="ghost" id="impBtn">⬆ Importar avance (JSON)</button>
+    <button type="button" class="ghost" id="expBtn">⬇ Exportar respaldo (JSON)</button>
+    <button type="button" class="ghost" id="impBtn">⬆ Importar respaldo (JSON)</button>
     <input type="file" id="impFile" accept=".json" style="display:none">
   </div>
 </div>
+
+<!-- Modal Editar Día -->
+<div class="modal-bg" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+  <div class="modal">
+    <h3 id="editTitle">Editar día</h3>
+    <div class="field">
+      <label for="edKind">Tipo de día</label>
+      <select id="edKind">
+        <option value="work">Día de trabajo</option>
+        <option value="rest">Descanso / Libre</option>
+        <option value="vacation">Feriado / Vacaciones</option>
+        <option value="margin">Margen / Colchón</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="edTitle">Título del día</label>
+      <input type="text" id="edTitle">
+    </div>
+    <div class="field">
+      <label for="edNote">Nota</label>
+      <textarea id="edNote"></textarea>
+    </div>
+    <label class="chk-row"><input type="checkbox" id="edFlag"> Marcar como hito / punto de decisión (⭐)</label>
+    <div id="edBlocksWrap">
+      <div class="field"><label for="edB1">Bloque B1 (10–12)</label><input type="text" id="edB1" placeholder="Dejar vacío para omitir"></div>
+      <div class="field"><label for="edB2">Bloque B2 (13–15)</label><input type="text" id="edB2" placeholder="Dejar vacío para omitir"></div>
+      <div class="field"><label for="edB3">Bloque B3 (15–17)</label><input type="text" id="edB3" placeholder="Dejar vacío para omitir"></div>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="ghost" data-close="editModal">Cancelar</button>
+      <button type="button" class="btn-primary" id="saveEditBtn">Guardar cambios</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Intercambiar Días -->
+<div class="modal-bg" id="swapModal" role="dialog" aria-modal="true" aria-labelledby="swapTitle">
+  <div class="modal">
+    <h3 id="swapTitle">Intercambiar este día con otro</h3>
+    <p class="note" id="swapFromInfo" style="margin-bottom:14px"></p>
+    <div class="field">
+      <label for="swapTarget">Elegir el otro día:</label>
+      <select id="swapTarget"></select>
+    </div>
+    <label class="chk-row"><input type="checkbox" id="swapDoneChk" checked> Mover también los bloques ya tachados</label>
+    <div class="modal-actions">
+      <button type="button" class="ghost" data-close="swapModal">Cancelar</button>
+      <button type="button" class="btn-primary" id="confirmSwapBtn">⇄ Intercambiar</button>
+    </div>
+  </div>
+</div>
+
 <div class="chip" id="chip" role="status"></div>
 
 <script type="application/json" id="plan">[{"date": "2026-10-26", "week": "Semana 0 — Capítulos I y II (26/10 – 01/11)", "title": "Cierre de la lección 2 y replanificación", "blocks": [], "note": "", "kind": "work"}, {"date": "2026-10-27", "week": "Semana 0 — Capítulos I y II (26/10 – 01/11)", "title": "Lecciones 2 y 3", "blocks": [], "note": "", "kind": "work"}, {"date": "2026-10-28", "week": "Semana 0 — Capítulos I y II (26/10 – 01/11)", "title": "Capítulo I (a medias)", "blocks": [], "note": "Hecho: preparación, revisión y marcado del 1.1. Lo que falta pasó al 29/10.", "kind": "work"}, {"date": "2026-10-29", "week": "Semana 0 — Capítulos I y II (26/10 – 01/11)", "title": "Capítulo I (avanzado)", "blocks": [], "note": "Hecho: párrafos 1 a 6 del 1.1 reescritos; archivos 01, 02, 03, 06 y 07 actualizados.", "kind": "work"}, {"date": "2026-10-30", "week": "Semana 0 — Capítulos I y II (26/10 – 01/11)", "title": "Capítulo I (avanzado)", "blocks": [], "note": "Hecho: mensaje a Dixon, párrafos 7 y 8 del 1.1 (completo), 1.2 Formulación propuesta, revisión de título y objetivos.", "kind": "work"}, {"date": "2026-10-31", "week": "Semana 0 — Capítulos I y II (26/10 – 01/11)", "title": "Capítulo II, parte 2", "blocks": [], "note": "✘ No hecho (cansancio del viernes).", "kind": "rest"}, {"date": "2026-11-01", "week": "Semana 0 — Capítulos I y II (26/10 – 01/11)", "title": "Colchón: Capítulo II", "blocks": [], "note": "✘ No hecho.", "kind": "margin"}, {"date": "2026-11-02", "week": "Semana 1 — Visita y consulta con el tutor (02/11 – 08/11)", "title": "Cierre del Capítulo I", "blocks": [["B1", "terminar 1.4 Justificación, 1.5 Delimitación, barrido con Ctrl+F y envío"]], "note": "Hecho cuando: Capítulo I enviado.", "kind": "work"}, {"date": "2026-11-03", "week": "Semana 1 — Visita y consulta con el tutor (02/11 – 08/11)", "title": "Capítulo II: arranque", "blocks": [["B1", "esqueleto del Cap. II, notas de las lecciones y búsqueda de antecedentes: 25 documentos revisados, tabla comparativa y selección de 5"]], "note": "Hallazgos: tesis de Núñez (2017) en SOLINCA; Beltrán y Marcilla para bases teóricas.", "kind": "work"}, {"date": "2026-11-04", "week": "Semana 1 — Visita y consulta con el tutor (02/11 – 08/11)", "title": "2.1 Antecedentes", "blocks": [], "note": "Reprogramado al plan intensivo.", "kind": "work"}, {"date": "2026-11-05", "week": "Semana 1 — Visita y consulta con el tutor (02/11 – 08/11)", "title": "Capítulo II, parte 1", "blocks": [], "note": "Reprogramado al plan intensivo.", "kind": "work"}, {"date": "2026-11-06", "week": "Semana 1 — Visita y consulta con el tutor (02/11 – 08/11)", "title": "Descanso", "blocks": [], "note": "", "kind": "rest"}, {"date": "2026-11-07", "week": "Semana 1 — Visita y consulta con el tutor (02/11 – 08/11)", "title": "Preparar la consulta", "blocks": [["B1", "crear el Word del Cap. II y pegar el esqueleto de títulos (2.1, 2.2.1 a 2.2.12 y cuadro)"], ["B2", "pegar bajo cada título tus notas de las lecciones 1 a 3, y en 2.1 la lista de los 5 antecedentes"], ["B3", "hoja de preguntas para el tutor: pasar los pendientes a preguntas cortas"]], "note": "Adelantado para que el plan no se corra.", "kind": "work"}, {"date": "2026-11-08", "week": "Semana 1 — Visita y consulta con el tutor (02/11 – 08/11)", "title": "Descanso", "blocks": [], "note": "", "kind": "rest"}, {"date": "2026-11-09", "week": "Semana 2 — Consulta con el tutor (09/11 – 15/11)", "title": "2.1 Antecedentes (verificación)", "blocks": [["B1", "2.1: verificar en el PDF los 5 antecedentes (objetivo, método y resultado, anotando la página)"]], "note": "Consulta con el tutor realizada el jueves 12/11.", "kind": "work"}, {"date": "2026-11-10", "week": "Semana 2 — Consulta con el tutor (09/11 – 15/11)", "title": "Capítulo II: bases teóricas (estructura)", "blocks": [["B1", "2.2.1–2.2.4: estructura con notas y fuentes"], ["B2", "2.2.5–2.2.8: estructura con notas y fuentes"], ["B3", "2.2.9–2.2.12: estructura con notas y fuentes"]], "note": "Estructura lista para la consulta.", "kind": "work"}, {"date": "2026-11-11", "week": "Semana 2 — Consulta con el tutor (09/11 – 15/11)", "title": "Cuadro y Capítulo III (borrador)", "blocks": [["B1", "cuadro de operacionalización con los 5 objetivos aprobados"], ["B2", "Cap. III: tipo y diseño de investigación (Sampieri o Arias), unidad de estudio"], ["B3", "Cap. III: técnicas, instrumentos y fases (una por objetivo)"]], "note": "Listos para la consulta.", "kind": "work"}, {"date": "2026-11-12", "week": "Semana 2 — Consulta con el tutor (09/11 – 15/11)", "title": "Consulta con el tutor", "blocks": [["B2", "consulta con el tutor"]], "note": "Entregado: Cap. I, estructura Cap. II, cuadro, borrador Cap. III y preguntas.", "kind": "work", "flag": true}, {"date": "2026-11-13", "week": "Semana 2 — Consulta con el tutor (09/11 – 15/11)", "title": "Punto de control después de la consulta", "blocks": [], "note": "Hecho: respuestas del tutor registradas (pendiente 79).", "kind": "work"}, {"date": "2026-11-14", "week": "Semana 2 — Consulta con el tutor (09/11 – 15/11)", "title": "Libre", "blocks": [], "note": "", "kind": "rest"}, {"date": "2026-11-15", "week": "Semana 2 — Consulta con el tutor (09/11 – 15/11)", "title": "Descanso", "blocks": [], "note": "", "kind": "rest"}, {"date": "2026-11-16", "week": "Semana 3 — Ajustes Cap. I y pausa (16/11 – 30/11)", "title": "Capítulo I: ajustes del tutor", "blocks": [["B1", "escribir a Dixon: fecha de la visita y pregunta de la HMI; reordenar el 1.1"], ["B2", "1.2: dejar una sola pregunta general; reescribir párrafos del 1.1 que coinciden con Núñez"], ["B3", "reescribir párrafos de la 1.4 que coinciden con Núñez y corregir cita de Groover"]], "note": "Capítulo I ajustado.", "kind": "work"}, {"date": "2026-11-17", "week": "Semana 3 — Ajustes Cap. I y pausa (16/11 – 30/11)", "title": "2.1 Antecedentes (verificación PDF)", "blocks": [["B1", "verificar en el PDF Díaz y Saldaña, Núñez, Brenes Salinas y Diaz Maldonado: objetivo, método y resultado con página"]], "note": "Último bloque completado antes de replanificar al modo intensivo.", "kind": "work"}, {"date": "2026-11-18", "week": "Semana 3 — Ajustes Cap. I y pausa (16/11 – 30/11)", "title": "Pausa / Replanificación", "blocks": [], "note": "Tareas pendientes reasignadas al plan intensivo a partir del 01/12.", "kind": "rest"}, {"date": "2026-11-19", "week": "Semana 3 — Ajustes Cap. I y pausa (16/11 – 30/11)", "title": "Pausa / Replanificación", "blocks": [], "note": "Tareas pendientes reasignadas al plan intensivo a partir del 01/12.", "kind": "rest"}, {"date": "2026-11-20", "week": "Semana 3 — Ajustes Cap. I y pausa (16/11 – 30/11)", "title": "Pausa / Replanificación", "blocks": [], "note": "Tareas pendientes reasignadas al plan intensivo a partir del 01/12.", "kind": "rest"}, {"date": "2026-11-21", "week": "Semana 3 — Ajustes Cap. I y pausa (16/11 – 30/11)", "title": "Pausa / Replanificación", "blocks": [], "note": "Tareas pendientes reasignadas al plan intensivo a partir del 01/12.", "kind": "rest"}, {"date": "2026-11-22", "week": "Semana 3 — Ajustes Cap. I y pausa (16/11 – 30/11)", "title": "Pausa / Replanificación", "blocks": [], "note": "Tareas pendientes reasignadas al plan intensivo a partir del 01/12.", "kind": "rest"}, {"date": "2026-11-23", "week": "Semana 3 — Ajustes Cap. I y pausa (16/11 – 30/11)", "title": "Pausa / Replanificación", "blocks": [], "note": "Tareas pendientes reasignadas al plan intensivo a partir del 01/12.", "kind": "rest"}, {"date": "2026-11-24", "week": "Semana 3 — Ajustes Cap. I y pausa (16/11 – 30/11)", "title": "Pausa / Replanificación", "blocks": [], "note": "Tareas pendientes reasignadas al plan intensivo a partir del 01/12.", "kind": "rest"}, {"date": "2026-11-25", "week": "Semana 3 — Ajustes Cap. I y pausa (16/11 – 30/11)", "title": "Pausa / Replanificación", "blocks": [], "note": "Tareas pendientes reasignadas al plan intensivo a partir del 01/12.", "kind": "rest"}, {"date": "2026-11-26", "week": "Semana 3 — Ajustes Cap. I y pausa (16/11 – 30/11)", "title": "Pausa / Replanificación", "blocks": [], "note": "Tareas pendientes reasignadas al plan intensivo a partir del 01/12.", "kind": "rest"}, {"date": "2026-11-27", "week": "Semana 3 — Ajustes Cap. I y pausa (16/11 – 30/11)", "title": "Pausa / Replanificación", "blocks": [], "note": "Tareas pendientes reasignadas al plan intensivo a partir del 01/12.", "kind": "rest"}, {"date": "2026-11-28", "week": "Semana 3 — Ajustes Cap. I y pausa (16/11 – 30/11)", "title": "Pausa / Replanificación", "blocks": [], "note": "Tareas pendientes reasignadas al plan intensivo a partir del 01/12.", "kind": "rest"}, {"date": "2026-11-29", "week": "Semana 3 — Ajustes Cap. I y pausa (16/11 – 30/11)", "title": "Pausa / Replanificación", "blocks": [], "note": "Tareas pendientes reasignadas al plan intensivo a partir del 01/12.", "kind": "rest"}, {"date": "2026-11-30", "week": "Semana 3 — Ajustes Cap. I y pausa (16/11 – 30/11)", "title": "Pausa / Replanificación", "blocks": [], "note": "Tareas pendientes reasignadas al plan intensivo a partir del 01/12.", "kind": "rest"}, {"date": "2026-12-01", "week": "Semana 4 — Cierre Cap. II (01/12 – 06/12)", "title": "2.1 Antecedentes y preparar visita", "blocks": [["B1", "Redactar antecedentes 2011, 2014 y 2017 con citas y páginas"], ["B2", "Redactar antecedentes 2018 y 2021, cada uno con su aporte"], ["B3", "Lección 4: recorrido del tablero y sistema hidráulico + conseguir libros faltantes"]], "note": "Arranque del plan intensivo. Al terminar hoy: 2.1 completo y visita preparada.", "kind": "work"}, {"date": "2026-12-02", "week": "Semana 4 — Cierre Cap. II (01/12 – 06/12)", "title": "Bases teóricas I (2.2.1 – 2.2.3)", "blocks": [["B1", "Redactar 2.2.1: moldeo por inyección y fases del ciclo (Beltrán y Marcilla)"], ["B2", "Redactar 2.2.2: unidades de la máquina"], ["B3", "Redactar 2.2.3: parámetros críticos"]], "note": "Fuente principal: Beltrán y Marcilla.", "kind": "work"}, {"date": "2026-12-03", "week": "Semana 4 — Cierre Cap. II (01/12 – 06/12)", "title": "Bases teóricas II (2.2.4 – 2.2.6)", "blocks": [["B1", "Redactar 2.2.4: sistema hidráulico"], ["B2", "Redactar 2.2.5: sensores"], ["B3", "Redactar 2.2.6: actuadores"]], "note": "", "kind": "work"}, {"date": "2026-12-04", "week": "Semana 4 — Cierre Cap. II (01/12 – 06/12)", "title": "Criterios y Bases teóricas III", "blocks": [["B1", "Criterios de comparación de sensores y actuadores (antes de ver datos)"], ["B2", "Redactar 2.2.7: automatización y PLC"], ["B3", "Redactar 2.2.8: lenguajes IEC 61131-3"]], "note": "", "kind": "work"}, {"date": "2026-12-05", "week": "Semana 4 — Cierre Cap. II (01/12 – 06/12)", "title": "Bases teóricas IV (2.2.9 – 2.2.12)", "blocks": [["B1", "Redactar 2.2.9: control de temperatura"], ["B2", "Redactar 2.2.10: seguridad en máquinas"], ["B3", "Redactar 2.2.11 y 2.2.12: simulación y selección multicriterio"]], "note": "Hecho cuando: Capítulo II completo.", "kind": "work"}, {"date": "2026-12-06", "week": "Semana 4 — Cierre Cap. II (01/12 – 06/12)", "title": "Descanso", "blocks": [], "note": "", "kind": "rest"}, {"date": "2026-12-07", "week": "Semana 5 — Visita, Cap. III y Matriz (07/12 – 13/12)", "title": "Visita a SOLINCA", "blocks": [["B1", "Visita: tablero, PLC y módulos con hoja de levantamiento + fotos"], ["B2", "Visita: sistema hidráulico, sensores y actuadores + fotos"], ["B3", "Visita: preguntas a Dixon (incluida la de la HMI)"]], "note": "Fecha tentativa: se mueve al día que confirme Dixon y las demás tareas rotan alrededor.", "kind": "work", "flag": true}, {"date": "2026-12-08", "week": "Semana 5 — Visita, Cap. III y Matriz (07/12 – 13/12)", "title": "Informe, cuadro y metodología", "blocks": [["B1", "Informe del levantamiento: ordenar fotos/datos y actualizar lista E/S"], ["B2", "Rehacer cuadro de operacionalización desde el índice del 2.2"], ["B3", "Cap. III: notas de Sampieri y Arias (tipo y diseño)"]], "note": "", "kind": "work"}, {"date": "2026-12-09", "week": "Semana 5 — Visita, Cap. III y Matriz (07/12 – 13/12)", "title": "Capítulo III completo", "blocks": [["B1", "Redactar 3.1 a 3.3: tipo, diseño y unidad de estudio"], ["B2", "Redactar fases 1 a 3 (fase 1 = diagnóstico)"], ["B3", "Redactar fases 4 a 6 y revisar Cap. I, II y III para envío al tutor"]], "note": "Hecho cuando: Capítulos I, II y III listos para el tutor.", "kind": "work", "flag": true}, {"date": "2026-12-10", "week": "Semana 5 — Visita, Cap. III y Matriz (07/12 – 13/12)", "title": "Pesos de la matriz del PLC", "blocks": [["B1", "Pesos de criterios técnicos con razón escrita por cada uno"], ["B2", "Pesos de costo, software y soporte con su razón"], ["B3", "Comprobar suma = 100 y anotar en archivo 03 antes de ver puntajes"]], "note": "Regla: los pesos se fijan antes de ver datos.", "kind": "work"}, {"date": "2026-12-11", "week": "Semana 5 — Visita, Cap. III y Matriz (07/12 – 13/12)", "title": "Lección 5: Hardware PLC y configuraciones", "blocks": [["B1", "Salidas relé/transistor, NPN/PNP, AC/DC/RLY y DC/DC/DC + 5 candidatos"], ["B2", "Configuraciones de Fatek y Siemens para 33 DI, 45 DO y 6 TC"], ["B3", "Configuraciones de Schneider, Allen-Bradley y Omron (ajustar según visita)"]], "note": "", "kind": "work"}, {"date": "2026-12-12", "week": "Semana 5 — Visita, Cap. III y Matriz (07/12 – 13/12)", "title": "Capítulo IV: Fase 1 (Diagnóstico)", "blocks": [["B1", "Fase 1: parámetros y valores críticos de la máquina"], ["B2", "Fase 1: inventario de sensores, actuadores y estado actual"], ["B3", "Revisar Fase 1 completa y enviar al tutor"]], "note": "Hecho cuando: Fase 1 del Cap. IV enviada.", "kind": "work"}, {"date": "2026-12-13", "week": "Semana 5 — Visita, Cap. III y Matriz (07/12 – 13/12)", "title": "Descanso", "blocks": [], "note": "", "kind": "rest"}, {"date": "2026-12-14", "week": "Semana 6 — Pruebas de simuladores (14/12 – 20/12)", "title": "Programa de prueba (especificación)", "blocks": [["B1", "Modelo térmico simple de una zona"], ["B2", "PID, PWM y paro de emergencia"], ["B3", "Definir criterios de 'pasa' y 'no pasa'"]], "note": "Base común para evaluar los 5 fabricantes.", "kind": "work"}, {"date": "2026-12-15", "week": "Semana 6 — Pruebas de simuladores (14/12 – 20/12)", "title": "Fatek (WinProLadder)", "blocks": [["B1", "Instalar WinProLadder y crear proyecto"], ["B2", "Programar la prueba"], ["B3", "Simular y anotar resultado con capturas"]], "note": "", "kind": "work"}, {"date": "2026-12-16", "week": "Semana 6 — Pruebas de simuladores (14/12 – 20/12)", "title": "Schneider (M241)", "blocks": [["B1", "Verificar software del M241, licencia e instalar"], ["B2", "Programar la prueba"], ["B3", "Simular y anotar resultado con capturas"]], "note": "", "kind": "work"}, {"date": "2026-12-17", "week": "Semana 6 — Pruebas de simuladores (14/12 – 20/12)", "title": "Allen-Bradley (CCW)", "blocks": [["B1", "Verificar si edición gratuita trae simulador e instalar"], ["B2", "Programar la prueba"], ["B3", "Simular y capturas (o constancia si no hay simulador)"]], "note": "", "kind": "work"}, {"date": "2026-12-18", "week": "Semana 6 — Pruebas de simuladores (14/12 – 20/12)", "title": "Omron (Sysmac Studio)", "blocks": [["B1", "Instalar Sysmac Studio"], ["B2", "Programar la prueba"], ["B3", "Simular y anotar resultado con capturas"]], "note": "", "kind": "work"}, {"date": "2026-12-19", "week": "Semana 6 — Pruebas de simuladores (14/12 – 20/12)", "title": "Siemens (TIA Portal + PLCSIM)", "blocks": [["B1", "Instalar/verificar PID_Compact con S7-1200 en versión actual"], ["B2", "Programar la prueba"], ["B3", "Simular y anotar resultado con capturas"]], "note": "Ojo con duración de licencia de prueba (21 días).", "kind": "work"}, {"date": "2026-12-20", "week": "Semana 6 — Pruebas de simuladores (14/12 – 20/12)", "title": "Descanso", "blocks": [], "note": "", "kind": "rest"}, {"date": "2026-12-21", "week": "Semana 7 — Costos, Matriz y Fase 2 (21/12 – 27/12)", "title": "Precios y costo puesto en Maracaibo", "blocks": [["B1", "Precios de referencia: Fatek, Siemens, Schneider, AB y Omron (con página y fecha)"], ["B2", "Fuente para flete y gastos de importación"], ["B3", "Cálculo por marca y tabla final de costo puesto en Maracaibo"]], "note": "", "kind": "work"}, {"date": "2026-12-22", "week": "Semana 7 — Costos, Matriz y Fase 2 (21/12 – 27/12)", "title": "Sensores, actuadores y matriz PLC", "blocks": [["B1", "Comparar termocuplas, SSR, presostato, finales de carrera y relés interpuestos"], ["B2", "Puntuar matriz PLC: criterios técnicos, costo, software y soporte con fuentes"], ["B3", "Análisis de sensibilidad (±5 puntos)"]], "note": "", "kind": "work"}, {"date": "2026-12-23", "week": "Semana 7 — Costos, Matriz y Fase 2 (21/12 – 27/12)", "title": "Elegir PLC y Capítulo IV: Fase 2", "blocks": [["B1", "Decidir PLC y lenguaje + resumen para el tutor"], ["B2", "Redactar Fase 2: selección del PLC y del lenguaje"], ["B3", "Redactar Fase 2: sensores/actuadores y enviar al tutor"]], "note": "Hecho cuando: decisión cerrada y Fase 2 enviada.", "kind": "work", "flag": true}, {"date": "2026-12-24", "week": "Semana 7 — Costos, Matriz y Fase 2 (21/12 – 27/12)", "title": "Navidad (Libre)", "blocks": [], "note": "Nochebuena. Nada de tesis hoy.", "kind": "vacation"}, {"date": "2026-12-25", "week": "Semana 7 — Costos, Matriz y Fase 2 (21/12 – 27/12)", "title": "Navidad (Libre)", "blocks": [], "note": "Feliz Navidad. Nada de tesis hoy.", "kind": "vacation"}, {"date": "2026-12-26", "week": "Semana 7 — Costos, Matriz y Fase 2 (21/12 – 27/12)", "title": "Tabla de E/S y arquitectura", "blocks": [["B1", "Tabla de asignación de E/S: entradas, salidas y termocuplas"], ["B2", "Diagrama de bloques de la arquitectura"], ["B3", "Detalle de módulos, relés interpuestos, SSR y alimentación + revisión"]], "note": "Usar las direcciones del PLC elegido.", "kind": "work"}, {"date": "2026-12-27", "week": "Semana 7 — Costos, Matriz y Fase 2 (21/12 – 27/12)", "title": "Descanso", "blocks": [], "note": "", "kind": "rest"}, {"date": "2026-12-28", "week": "Semana 8 — Diseño lógico y arranque PLC (28/12 – 03/01)", "title": "GRAFCET del ciclo automático", "blocks": [["B1", "Definir etapas del ciclo automático"], ["B2", "Transiciones y tiempo máximo de cada movimiento"], ["B3", "Revisión completa del GRAFCET"]], "note": "", "kind": "work"}, {"date": "2026-12-29", "week": "Semana 8 — Diseño lógico y arranque PLC (28/12 – 03/01)", "title": "Modo manual, enclavamientos y proyecto", "blocks": [["B1", "Lista de movimientos manuales y enclavamientos de seguridad"], ["B2", "Crear proyecto en TIA Portal y declarar variables"], ["B3", "Programar y simular seguridades (con capturas)"]], "note": "", "kind": "work"}, {"date": "2026-12-30", "week": "Semana 8 — Diseño lógico y arranque PLC (28/12 – 03/01)", "title": "Capítulo IV: Fase 3 (Arquitectura)", "blocks": [["B1", "Redactar Fase 3: arquitectura y asignación de E/S"], ["B2", "Redactar Fase 3: GRAFCET, modo manual y seguridades"], ["B3", "Revisar Fase 3 completa y enviar al tutor"]], "note": "Hecho cuando: Fase 3 enviada antes de fin de año.", "kind": "work"}, {"date": "2026-12-31", "week": "Semana 8 — Diseño lógico y arranque PLC (28/12 – 03/01)", "title": "Fin de Año (Libre)", "blocks": [], "note": "Nada de tesis hoy.", "kind": "vacation"}, {"date": "2027-01-01", "week": "Semana 8 — Diseño lógico y arranque PLC (28/12 – 03/01)", "title": "Año Nuevo (Libre)", "blocks": [], "note": "Feliz 2027. Nada de tesis hoy.", "kind": "vacation"}, {"date": "2027-01-02", "week": "Semana 8 — Diseño lógico y arranque PLC (28/12 – 03/01)", "title": "Manual: abrir/cerrar molde", "blocks": [["B1", "Programar apertura y cierre de molde en modo manual"], ["B2", "Probar en simulador"], ["B3", "Corregir fallas y tomar capturas"]], "note": "", "kind": "work"}, {"date": "2027-01-03", "week": "Semana 8 — Diseño lógico y arranque PLC (28/12 – 03/01)", "title": "Descanso", "blocks": [], "note": "", "kind": "rest"}, {"date": "2027-01-04", "week": "Semana 9 — Programación Manual y Automático (04/01 – 10/01)", "title": "Manual: inyección, carga y descompresión", "blocks": [["B1", "Programar inyección, carga y descompresión"], ["B2", "Probar en simulador"], ["B3", "Corregir fallas y tomar capturas"]], "note": "", "kind": "work"}, {"date": "2027-01-05", "week": "Semana 9 — Programación Manual y Automático (04/01 – 10/01)", "title": "Manual: carro, expulsiones y noyos", "blocks": [["B1", "Programar carro, expulsiones y noyos"], ["B2", "Probar en simulador"], ["B3", "Corregir fallas y tomar capturas"]], "note": "", "kind": "work"}, {"date": "2027-01-06", "week": "Semana 9 — Programación Manual y Automático (04/01 – 10/01)", "title": "Prueba completa del modo manual", "blocks": [["B1", "Recorrer todos los movimientos manuales con enclavamientos"], ["B2", "Corregir cualquier falla detectada"], ["B3", "Tomar capturas finales del modo manual"]], "note": "", "kind": "work"}, {"date": "2027-01-07", "week": "Semana 9 — Programación Manual y Automático (04/01 – 10/01)", "title": "Automático: cierre de molde y tonelaje", "blocks": [["B1", "Programar cierre de molde y tonelaje"], ["B2", "Probar en simulador"], ["B3", "Corregir y tomar capturas"]], "note": "", "kind": "work"}, {"date": "2027-01-08", "week": "Semana 9 — Programación Manual y Automático (04/01 – 10/01)", "title": "Automático: inyección (1.ª y 2.ª)", "blocks": [["B1", "Programar inyección 1.ª y 2.ª etapa"], ["B2", "Probar en simulador"], ["B3", "Corregir y tomar capturas"]], "note": "", "kind": "work"}, {"date": "2027-01-09", "week": "Semana 9 — Programación Manual y Automático (04/01 – 10/01)", "title": "Automático: carga, enfriamiento y apertura", "blocks": [["B1", "Programar carga y enfriamiento"], ["B2", "Programar apertura, expulsión y vuelta al inicio"], ["B3", "Probar ciclo automático completo en simulador y capturas"]], "note": "Hecho cuando: ciclo automático completo corre en simulador.", "kind": "work"}, {"date": "2027-01-10", "week": "Semana 9 — Programación Manual y Automático (04/01 – 10/01)", "title": "Descanso", "blocks": [], "note": "", "kind": "rest"}, {"date": "2027-01-11", "week": "Semana 10 — Control térmico y Fase 4 (11/01 – 17/01)", "title": "PID y PWM de las 5 zonas", "blocks": [["B1", "Programar PID y PWM para una zona térmica"], ["B2", "Replicar lógica a las 5 zonas"], ["B3", "Revisar bloques, direcciones y compilación"]], "note": "", "kind": "work"}, {"date": "2027-01-12", "week": "Semana 10 — Control térmico y Fase 4 (11/01 – 17/01)", "title": "Modelo térmico para simulación", "blocks": [["B1", "Plantear ecuaciones del modelo térmico"], ["B2", "Programar modelo térmico en el simulador"], ["B3", "Comprobar que corre y responde al PWM"]], "note": "", "kind": "work"}, {"date": "2027-01-13", "week": "Semana 10 — Control térmico y Fase 4 (11/01 – 17/01)", "title": "Ajuste del PID (5 zonas)", "blocks": [["B1", "Ajustar PID de zonas 1 y 2"], ["B2", "Ajustar PID de zonas 3 a 5"], ["B3", "Capturas de las 5 zonas estables en el setpoint"]], "note": "", "kind": "work"}, {"date": "2027-01-14", "week": "Semana 10 — Control térmico y Fase 4 (11/01 – 17/01)", "title": "Alarmas del sistema", "blocks": [["B1", "Programar y probar alarma de sobretemperatura"], ["B2", "Programar y probar alarma de termocupla abierta"], ["B3", "Programar y probar tiempo excedido por movimiento (falla silenciosa)"]], "note": "", "kind": "work"}, {"date": "2027-01-15", "week": "Semana 10 — Control térmico y Fase 4 (11/01 – 17/01)", "title": "Integrar ciclo y control térmico", "blocks": [["B1", "Integrar bloqueo térmico (no inyectar fuera de rango)"], ["B2", "Probar sistema integrado completo"], ["B3", "Tomar capturas de integración"]], "note": "", "kind": "work"}, {"date": "2027-01-16", "week": "Semana 10 — Control térmico y Fase 4 (11/01 – 17/01)", "title": "Capítulo IV: Fase 4 (El programa)", "blocks": [["B1", "Redactar Fase 4: seguridades y modo manual"], ["B2", "Redactar Fase 4: ciclo automático"], ["B3", "Redactar Fase 4: control térmico/alarmas y enviar al tutor"]], "note": "Hecho cuando: Fase 4 enviada.", "kind": "work"}, {"date": "2027-01-17", "week": "Semana 10 — Control térmico y Fase 4 (11/01 – 17/01)", "title": "Descanso", "blocks": [], "note": "", "kind": "rest"}, {"date": "2027-01-18", "week": "Semana 11 — Validación, Fase 5 y Revisión (18/01 – 24/01)", "title": "Casos de prueba (diseño + 1 y 2)", "blocks": [["B1", "Escribir los 7 casos de prueba y resultados esperados"], ["B2", "Ejecutar Caso 1 (ciclo normal) con capturas"], ["B3", "Ejecutar Caso 2 (paro de emergencia) con capturas"]], "note": "", "kind": "work"}, {"date": "2027-01-19", "week": "Semana 11 — Validación, Fase 5 y Revisión (18/01 – 24/01)", "title": "Casos de prueba 3 a 5", "blocks": [["B1", "Ejecutar Caso 3 (puerta abierta) con capturas"], ["B2", "Ejecutar Caso 4 (sobretemperatura) con capturas"], ["B3", "Ejecutar Caso 5 (termocupla abierta) con capturas"]], "note": "", "kind": "work"}, {"date": "2027-01-20", "week": "Semana 11 — Validación, Fase 5 y Revisión (18/01 – 24/01)", "title": "Casos 6 y 7 + correcciones", "blocks": [["B1", "Ejecutar Caso 6 (fin de carrera sin señal) con capturas"], ["B2", "Ejecutar Caso 7 (cambio manual/automático) con capturas"], ["B3", "Corregir fallas y repetir pruebas necesarias"]], "note": "Hecho cuando: los 7 casos pasan o tienen explicación documentada.", "kind": "work"}, {"date": "2027-01-21", "week": "Semana 11 — Validación, Fase 5 y Revisión (18/01 – 24/01)", "title": "Capítulo IV: Fase 5 y cierre Cap. III", "blocks": [["B1", "Tabla de resultados y redacción de Fase 5 (validación)"], ["B2", "Actualizar Cap. III según cambios reales de la simulación"], ["B3", "Enviar Fase 5 y Cap. III actualizado al tutor"]], "note": "", "kind": "work"}, {"date": "2027-01-22", "week": "Semana 11 — Validación, Fase 5 y Revisión (18/01 – 24/01)", "title": "Revisión integral Cap. IV (Fases 1–3)", "blocks": [["B1", "Releer y unificar estilo de Fase 1 + tablas/figuras/citas"], ["B2", "Releer y unificar estilo de Fase 2 + tablas/figuras/citas"], ["B3", "Releer y unificar estilo de Fase 3 + tablas/figuras/citas"]], "note": "", "kind": "work"}, {"date": "2027-01-23", "week": "Semana 11 — Validación, Fase 5 y Revisión (18/01 – 24/01)", "title": "Revisión Cap. IV (Fases 4–5) y envío", "blocks": [["B1", "Releer y unificar estilo de Fase 4 + tablas/figuras/citas"], ["B2", "Releer y unificar estilo de Fase 5 + tablas/figuras/citas"], ["B3", "Lectura completa del Cap. IV y envío al tutor"]], "note": "Hecho cuando: Capítulo IV completo enviado.", "kind": "work", "flag": true}, {"date": "2027-01-24", "week": "Semana 11 — Validación, Fase 5 y Revisión (18/01 – 24/01)", "title": "Descanso", "blocks": [], "note": "", "kind": "rest"}, {"date": "2027-01-25", "week": "Semana 12 — Cierre y Entrega Final (25/01 – 30/01)", "title": "Conclusiones y Recomendaciones", "blocks": [["B1", "Redactar conclusiones de los objetivos 1 a 3"], ["B2", "Redactar conclusiones de los objetivos 4 y 5 + revisión"], ["B3", "Redactar y revisar recomendaciones (hidráulico, Fatek, módulo analógico)"]], "note": "", "kind": "work"}, {"date": "2027-01-26", "week": "Semana 12 — Cierre y Entrega Final (25/01 – 30/01)", "title": "Introducción, Resumen y Abstract", "blocks": [["B1", "Redactar y revisar la Introducción"], ["B2", "Redactar Resumen (máx. 300 palabras)"], ["B3", "Redactar Abstract y revisión final"]], "note": "", "kind": "work"}, {"date": "2027-01-27", "week": "Semana 12 — Cierre y Entrega Final (25/01 – 30/01)", "title": "Referencias y formato reglamentario", "blocks": [["B1", "Compilar referencias y verificar que cada cita esté en la lista"], ["B2", "Aplicar formato LUZ: márgenes, fuente y numeración"], ["B3", "Generar índices (general, tablas y figuras)"]], "note": "", "kind": "work"}, {"date": "2027-01-28", "week": "Semana 12 — Cierre y Entrega Final (25/01 – 30/01)", "title": "Lectura final y correcciones", "blocks": [["B1", "Leer Cap. I y II y aplicar correcciones"], ["B2", "Leer Cap. III y IV y aplicar correcciones"], ["B3", "Leer conclusiones, recomendaciones y preliminares + correcciones"]], "note": "", "kind": "work"}, {"date": "2027-01-29", "week": "Semana 12 — Cierre y Entrega Final (25/01 – 30/01)", "title": "Exportar PDF y entrega al tutor", "blocks": [["B1", "Exportar borrador completo a PDF"], ["B2", "Revisar PDF página por página (saltos, figuras, numeración)"], ["B3", "Entrega oficial del borrador completo al tutor"]], "note": "¡Meta cumplida antes de tu cumpleaños!", "kind": "work", "flag": true}, {"date": "2027-01-30", "week": "Semana 12 — Cierre y Entrega Final (25/01 – 30/01)", "title": "🎂 Tu cumpleaños (Libre)", "blocks": [], "note": "¡Feliz cumpleaños! Tesis entregada.", "kind": "rest"}]</script>
 <script type="application/json" id="state">{"done": {"2026-10-26|D": true, "2026-10-27|D": true, "2026-10-28|D": true, "2026-10-29|D": true, "2026-10-30|D": true, "2026-11-02|B1": true, "2026-11-03|B1": true, "2026-11-04|D": true, "2026-11-05|D": true, "2026-11-07|B1": true, "2026-11-07|B2": true, "2026-11-07|B3": true, "2026-11-09|B1": true, "2026-11-10|B1": true, "2026-11-10|B2": true, "2026-11-10|B3": true, "2026-11-11|B1": true, "2026-11-11|B2": true, "2026-11-11|B3": true, "2026-11-12|B2": true, "2026-11-13|D": true, "2026-11-16|B1": true, "2026-11-16|B2": true, "2026-11-16|B3": true, "2026-11-17|B1": true}}</script>
 <script id="app">
 (function(){
-  var FIREBASE_URL = "https://tesis-km550-default-rtdb.firebaseio.com/km550_done.json";
+  var FIREBASE_DONE_URL = "https://tesis-km550-default-rtdb.firebaseio.com/km550_done.json";
+  var FIREBASE_PLAN_URL = "https://tesis-km550-default-rtdb.firebaseio.com/km550_plan.json";
   var PLAN = JSON.parse(document.getElementById('plan').textContent);
   var STATE;
   try { STATE = JSON.parse(document.getElementById('state').textContent); } catch(e) { STATE = {done:{}}; }
@@ -210,7 +282,11 @@ details.wk summary .c{font-weight:700;color:var(--soft);font-size:14px;white-spa
   var CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
 
   var byDate = {};
-  PLAN.forEach(function(d, i){ d.i = i; byDate[d.date] = d; });
+  function rebuildIndex(){
+    byDate = {};
+    PLAN.forEach(function(d, i){ d.i = i; byDate[d.date] = d; });
+  }
+  rebuildIndex();
 
   function iso(dt){ var m=dt.getMonth()+1, d=dt.getDate(); return dt.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(d<10?'0':'')+d; }
   function parse(s){ var p=s.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
@@ -221,19 +297,26 @@ details.wk summary .c{font-weight:700;color:var(--soft);font-size:14px;white-spa
   }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
-  var STORAGE_KEY = 'km550-intensivo-done';
+  var STORAGE_DONE_KEY = 'km550-intensivo-done';
+  var STORAGE_PLAN_KEY = 'km550-intensivo-plan';
+
   function loadLocal(){
     try {
-      var l = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      var l = JSON.parse(localStorage.getItem(STORAGE_DONE_KEY) || 'null');
       if (l) for (var k in l) STATE.done[k] = l[k];
+      var p = JSON.parse(localStorage.getItem(STORAGE_PLAN_KEY) || 'null');
+      if (Array.isArray(p) && p.length) { PLAN = p; rebuildIndex(); }
     } catch(e) {}
   }
   function saveLocal(){
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE.done)); } catch(e) {}
+    try {
+      localStorage.setItem(STORAGE_DONE_KEY, JSON.stringify(STATE.done));
+      localStorage.setItem(STORAGE_PLAN_KEY, JSON.stringify(PLAN));
+    } catch(e) {}
   }
   loadLocal();
 
-  // Firebase Realtime Database Sync
+  // Firebase Realtime Database Sync (Done + Plan)
   var syncBtn = document.getElementById('syncBtn');
   function setSyncUI(cls, txt){
     syncBtn.className = 'sync-pill' + (cls ? ' ' + cls : '');
@@ -242,44 +325,65 @@ details.wk summary .c{font-weight:700;color:var(--soft);font-size:14px;white-spa
 
   function pullCloud(showToast){
     setSyncUI('', '☁ Sincronizando…');
-    return fetch(FIREBASE_URL, {cache:'no-store'})
-      .then(function(res){
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json();
-      })
-      .then(function(remote){
-        if (remote && typeof remote === 'object') {
-          STATE.done = remote;
-          saveLocal();
-          render();
-          setSyncUI('ok', '☁ Sincronizado');
-          if (showToast) chip('Actualizado desde la nube');
-        } else {
-          return pushCloud(false);
-        }
-      })
-      .catch(function(){
-        setSyncUI('err', '⚠ Sin conexión');
-        if (showToast) chip('Sin conexión; usando copia local');
-      });
+    return Promise.all([
+      fetch(FIREBASE_DONE_URL, {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }),
+      fetch(FIREBASE_PLAN_URL, {cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    ]).then(function(results){
+      var remoteDone = results[0];
+      var remotePlan = results[1];
+      var needPushDone = false, needPushPlan = false;
+
+      if (remoteDone && typeof remoteDone === 'object') {
+        STATE.done = remoteDone;
+      } else {
+        needPushDone = true;
+      }
+      if (Array.isArray(remotePlan) && remotePlan.length) {
+        PLAN = remotePlan;
+        rebuildIndex();
+      } else {
+        needPushPlan = true;
+      }
+
+      saveLocal();
+      render();
+      if (needPushDone || needPushPlan) {
+        return pushCloud(false, needPushDone, needPushPlan);
+      }
+      setSyncUI('ok', '☁ Sincronizado');
+      if (showToast) chip('Actualizado desde la nube');
+    }).catch(function(){
+      setSyncUI('err', '⚠ Sin conexión');
+      if (showToast) chip('Sin conexión; usando copia local');
+    });
   }
 
-  function pushCloud(showToast){
+  function pushCloud(showToast, sendDone, sendPlan){
+    if (sendDone === undefined) sendDone = true;
+    if (sendPlan === undefined) sendPlan = false;
     setSyncUI('', '☁ Guardando…');
-    return fetch(FIREBASE_URL, {
-      method: 'PUT',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify(STATE.done)
-    })
-      .then(function(res){
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        setSyncUI('ok', '☁ Sincronizado');
-        if (showToast) chip('Guardado en la nube');
-      })
-      .catch(function(){
-        setSyncUI('err', '⚠ Solo local');
-        if (showToast) chip('Guardado en este dispositivo (sin red)');
-      });
+    var tasks = [];
+    if (sendDone) {
+      tasks.push(fetch(FIREBASE_DONE_URL, {
+        method: 'PUT',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(STATE.done)
+      }).then(function(r){ if(!r.ok) throw new Error(r.status); }));
+    }
+    if (sendPlan) {
+      tasks.push(fetch(FIREBASE_PLAN_URL, {
+        method: 'PUT',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(PLAN)
+      }).then(function(r){ if(!r.ok) throw new Error(r.status); }));
+    }
+    return Promise.all(tasks).then(function(){
+      setSyncUI('ok', '☁ Sincronizado');
+      if (showToast) chip('Guardado en la nube');
+    }).catch(function(){
+      setSyncUI('err', '⚠ Solo local');
+      if (showToast) chip('Guardado en este dispositivo (sin red)');
+    });
   }
 
   syncBtn.addEventListener('click', function(){ pullCloud(true); });
@@ -340,7 +444,11 @@ details.wk summary .c{font-weight:700;color:var(--soft);font-size:14px;white-spa
       });
       h += '</ul>';
     }
+    h += '<div class="day-tools"><button type="button" id="openEditBtn">✏️ Editar día</button><button type="button" id="openSwapBtn">⇄ Intercambiar día</button></div>';
     document.getElementById('today').innerHTML = h;
+
+    document.getElementById('openEditBtn').addEventListener('click', openEditModal);
+    document.getElementById('openSwapBtn').addEventListener('click', openSwapModal);
 
     var out = '', groups = [], cur = null;
     PLAN.forEach(function(x){ if (!cur || cur.name !== x.week) { cur = {name:x.week, days:[]}; groups.push(cur); } cur.days.push(x); });
@@ -361,7 +469,7 @@ details.wk summary .c{font-weight:700;color:var(--soft);font-size:14px;white-spa
           });
           out += '</div>';
         }
-        if (x.date !== view && !off) out += '<button type="button" class="go" data-go="' + x.date + '">Ver este día</button>';
+        if (x.date !== view) out += '<button type="button" class="go" data-go="' + x.date + '">Ver este día</button>';
         out += '</div></div>';
       });
       out += '</details>';
@@ -413,6 +521,113 @@ details.wk summary .c{font-weight:700;color:var(--soft);font-size:14px;white-spa
     document.getElementById('cal').innerHTML = h;
   }
 
+  // --- Modal Editar Día ---
+  function openEditModal(){
+    var d = byDate[view], dt = parse(view);
+    document.getElementById('editTitle').textContent = 'Editar · ' + dt.getDate() + ' de ' + MON[dt.getMonth()];
+    document.getElementById('edKind').value = d.kind || 'work';
+    document.getElementById('edTitle').value = d.title || '';
+    document.getElementById('edNote').value = d.note || '';
+    document.getElementById('edFlag').checked = !!d.flag;
+
+    var map = {};
+    (d.blocks || []).forEach(function(b){ map[b[0]] = b[1]; });
+    document.getElementById('edB1').value = map.B1 || '';
+    document.getElementById('edB2').value = map.B2 || '';
+    document.getElementById('edB3').value = map.B3 || '';
+    toggleEditBlocksVis();
+    document.getElementById('editModal').classList.add('open');
+  }
+
+  function toggleEditBlocksVis(){
+    var isWork = document.getElementById('edKind').value === 'work';
+    document.getElementById('edBlocksWrap').style.display = isWork ? 'block' : 'none';
+  }
+  document.getElementById('edKind').addEventListener('change', toggleEditBlocksVis);
+
+  document.getElementById('saveEditBtn').addEventListener('click', function(){
+    var d = byDate[view];
+    d.kind = document.getElementById('edKind').value;
+    d.title = document.getElementById('edTitle').value.trim() || (d.kind === 'rest' ? 'Descanso' : 'Sin título');
+    d.note = document.getElementById('edNote').value.trim();
+    if (document.getElementById('edFlag').checked) d.flag = true;
+    else delete d.flag;
+
+    if (d.kind === 'work') {
+      var nb = [];
+      var v1 = document.getElementById('edB1').value.trim();
+      var v2 = document.getElementById('edB2').value.trim();
+      var v3 = document.getElementById('edB3').value.trim();
+      if (v1) nb.push(['B1', v1]);
+      if (v2) nb.push(['B2', v2]);
+      if (v3) nb.push(['B3', v3]);
+      d.blocks = nb;
+    } else {
+      d.blocks = [];
+    }
+
+    document.getElementById('editModal').classList.remove('open');
+    saveLocal();
+    render();
+    pushCloud(true, false, true);
+  });
+
+  // --- Modal Intercambiar Días ---
+  function openSwapModal(){
+    var d = byDate[view], dt = parse(view);
+    document.getElementById('swapFromInfo').textContent = 'Día actual: ' + dt.getDate() + '/' + (dt.getMonth()+1) + ' — ' + d.title;
+    var sel = document.getElementById('swapTarget');
+    sel.innerHTML = '';
+    PLAN.forEach(function(x){
+      if (x.date === view) return;
+      var xd = parse(x.date);
+      var opt = document.createElement('option');
+      opt.value = x.date;
+      opt.textContent = xd.getDate() + '/' + (xd.getMonth()+1) + ' (' + DOW[xd.getDay()].slice(0,3) + ') — ' + x.title;
+      sel.appendChild(opt);
+    });
+    // Default select next day if possible
+    if (d.i + 1 < PLAN.length) sel.value = PLAN[d.i + 1].date;
+    document.getElementById('swapDoneChk').checked = true;
+    document.getElementById('swapModal').classList.add('open');
+  }
+
+  document.getElementById('confirmSwapBtn').addEventListener('click', function(){
+    var targetDate = document.getElementById('swapTarget').value;
+    if (!targetDate || !byDate[targetDate]) return;
+    var a = byDate[view], b = byDate[targetDate];
+    var fields = ['title', 'blocks', 'note', 'kind', 'flag'];
+    fields.forEach(function(f){
+      var tmp = a[f];
+      if (b[f] === undefined) delete a[f]; else a[f] = b[f];
+      if (tmp === undefined) delete b[f]; else b[f] = tmp;
+    });
+
+    var swapDone = document.getElementById('swapDoneChk').checked;
+    if (swapDone) {
+      var suffixes = ['B1', 'B2', 'B3', 'D'];
+      suffixes.forEach(function(suf){
+        var ka = a.date + '|' + suf;
+        var kb = b.date + '|' + suf;
+        var va = STATE.done[ka];
+        var vb = STATE.done[kb];
+        if (vb) STATE.done[ka] = true; else delete STATE.done[ka];
+        if (va) STATE.done[kb] = true; else delete STATE.done[kb];
+      });
+    }
+
+    document.getElementById('swapModal').classList.remove('open');
+    saveLocal();
+    render();
+    pushCloud(true, swapDone, true);
+  });
+
+  document.querySelectorAll('[data-close]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.getElementById(btn.getAttribute('data-close')).classList.remove('open');
+    });
+  });
+
   function move(n){
     if (n === 0) view = todayKey;
     else { var i = byDate[view].i + n; if (i >= 0 && i < PLAN.length) view = PLAN[i].date; }
@@ -424,7 +639,7 @@ details.wk summary .c{font-weight:700;color:var(--soft);font-size:14px;white-spa
     else STATE.done[k] = true;
     saveLocal();
     render();
-    pushCloud(true);
+    pushCloud(true, true, false);
   }
 
   document.addEventListener('click', function(e){
@@ -435,10 +650,11 @@ details.wk summary .c{font-weight:700;color:var(--soft);font-size:14px;white-spa
   });
 
   document.getElementById('expBtn').addEventListener('click', function(){
-    var blob = new Blob([JSON.stringify(STATE.done, null, 2)], {type:'application/json'});
+    var payload = { done: STATE.done, plan: PLAN };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
     var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-    a.download = 'avance_tesis_km550.json'; a.click();
-    chip('Avance exportado');
+    a.download = 'respaldo_tesis_km550.json'; a.click();
+    chip('Respaldo exportado');
   });
 
   document.getElementById('impBtn').addEventListener('click', function(){ document.getElementById('impFile').click(); });
@@ -448,7 +664,12 @@ details.wk summary .c{font-weight:700;color:var(--soft);font-size:14px;white-spa
     r.onload = function(){
       try {
         var data = JSON.parse(r.result);
-        STATE.done = data; saveLocal(); render(); pushCloud(true);
+        if (data.done && Array.isArray(data.plan)) {
+          STATE.done = data.done; PLAN = data.plan; rebuildIndex();
+          saveLocal(); render(); pushCloud(true, true, true);
+        } else {
+          STATE.done = data; saveLocal(); render(); pushCloud(true, true, false);
+        }
       } catch(err) { chip('Archivo JSON inválido'); }
     };
     r.readAsText(f);
@@ -457,7 +678,7 @@ details.wk summary .c{font-weight:700;color:var(--soft);font-size:14px;white-spa
   render();
   pullCloud(false);
 
-  // Web App Manifest dinámico (mismo método que Mi sistema: permite instalar desde un solo index.html)
+  // Web App Manifest dinámico
   try {
     var icon192 = "data:image/png;base64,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";
     var icon512 = "data:image/png;base64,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";
